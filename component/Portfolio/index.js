@@ -6,21 +6,21 @@ const PLACEHOLDER_ITEMS = Array.from(
   (_value, index) => index + 1,
 );
 
-// First tile is featured: navy, 2x2 on md and up.
+// First tile is featured: wine, 2x2 on md and up.
 const FEATURED_ITEM = 1;
 
 const TILE_STYLE = {
   featured: {
-    tile: "bg-navy text-cream md:col-span-2 md:row-span-2",
-    media: "aspect-video md:aspect-auto md:flex-1 bg-cream/10",
+    tile: "bg-wine text-paper md:col-span-2 md:row-span-2",
+    media: "aspect-video md:aspect-auto md:flex-1 bg-paper/10",
     title: "text-2xl",
-    note: "text-cream/80",
+    note: "text-paper/80",
   },
   regular: {
-    tile: "bg-sand",
-    media: "aspect-video bg-cream/70",
+    tile: "bg-lime",
+    media: "aspect-video bg-teal",
     title: "text-lg",
-    note: "text-navy/80",
+    note: "text-wine/80",
   },
 };
 

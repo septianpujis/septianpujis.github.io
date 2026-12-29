@@ -8,7 +8,7 @@ export const headingIdFor = (id) => `${id}-heading`;
 
 const TONE_CLASS = {
   canvas: "",
-  surface: "bg-sand",
+  surface: "bg-lime",
 };
 
 // "split" puts the heading in a narrow left column, the content to its right.

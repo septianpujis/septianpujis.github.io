@@ -4,10 +4,10 @@
 
 @layer base {
   ::selection {
-    @apply bg-apricot text-navy;
+    @apply bg-lime text-wine;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-navy;
+    @apply outline outline-2 outline-offset-2 outline-wine;
   }
 }

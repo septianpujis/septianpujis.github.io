@@ -16,7 +16,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jakarta.variable} motion-safe:scroll-smooth`}>
-      <body className="bg-cream font-sans text-navy antialiased">
+      <body className="bg-paper font-sans text-wine antialiased">
         {children}
       </body>
     </html>

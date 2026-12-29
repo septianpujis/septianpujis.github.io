@@ -7,10 +7,11 @@ module.exports = {
   theme: {
     colors: {
       transparent: "transparent",
-      cream: "#F5F1DA",
-      sand: "#E3DFC8",
-      navy: "#00416D",
-      apricot: "#F8BD7F",
+      paper: "#F7F9F1",
+      wine: "#6E1A37",
+      crimson: "#AE2448",
+      teal: "#72BAA9",
+      lime: "#D5E7B5",
     },
     fontFamily: {
       sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
