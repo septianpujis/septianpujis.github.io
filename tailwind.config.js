@@ -5,23 +5,20 @@ module.exports = {
     "./component/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
-    },
-    fontFamily: {
-      sans: ["Gabarito"],
-      serif: ["Taviraj"],
-    },
     colors: {
       transparent: "transparent",
-      primary: "#b8621b",
-      secondary: "#262a56",
-      background: "#f7ede0",
-      neutral: "#000000",
+      cream: "#F5F1DA",
+      sand: "#E3DFC8",
+      navy: "#00416D",
+      apricot: "#F8BD7F",
+    },
+    fontFamily: {
+      sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+    },
+    extend: {
+      borderRadius: {
+        panel: "2rem",
+      },
     },
   },
   plugins: [],

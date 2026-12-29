@@ -9,6 +9,25 @@ export const PROFILE = {
     alt: "Portrait of Septian Puji",
     size: 800,
   },
+  monogram: "SP",
+};
+
+export const NAV = {
+  label: "Sections",
+  links: [
+    { label: "About", href: "#about" },
+    { label: "Timeline", href: "#timeline" },
+    { label: "Portfolio", href: "#portfolio" },
+  ],
+  cta: { label: "Let's chat", href: "#contact" },
+};
+
+export const HERO = {
+  id: "hero",
+  greeting: "Hi, I'm",
+  summary: "[One line on what you build and who you build it for.]",
+  primaryCta: { label: "View my work", href: "#portfolio" },
+  secondaryCta: { label: "Get in touch", href: "#contact" },
 };
 
 export const BRIDGE = {

@@ -6,11 +6,11 @@ const PUBLISHED_SOCIAL_LINKS = SOCIAL_LINKS.filter((link) => link.href);
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-neutral/20 py-8">
+    <footer className="bg-sand py-10">
       <div
         className={`${CONTAINER_CLASS} flex flex-col items-center justify-between gap-4 sm:flex-row`}
       >
-        <p className="text-sm">{`© ${CURRENT_YEAR} ${PROFILE.name}`}</p>
+        <p className="text-sm font-medium">{`© ${CURRENT_YEAR} ${PROFILE.name}`}</p>
         <nav aria-label="Social media">
           <ul className="flex gap-6">
             {PUBLISHED_SOCIAL_LINKS.map((link) => (
@@ -19,7 +19,7 @@ export const Footer = () => {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-secondary hover:text-primary hover:underline"
+                  className="text-sm font-semibold hover:underline"
                 >
                   {link.label}
                 </a>
