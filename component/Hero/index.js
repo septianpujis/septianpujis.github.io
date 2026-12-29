@@ -1,40 +1,49 @@
 import Image from "next/image";
+import { Fragment } from "react";
 
 import { HERO, PROFILE } from "@/app/content";
 import { ButtonLink } from "../ButtonLink";
-import {
-  ANCHOR_OFFSET_CLASS,
-  CONTAINER_CLASS,
-  headingIdFor,
-} from "../Section";
+import { CONTAINER_CLASS, headingIdFor } from "../Section";
+import { TechStack } from "../TechStack";
 
 const HEADING_ID = headingIdFor(HERO.id);
 const NAME_LINES = PROFILE.name.split(" ");
-// The one highlight in the hero: a crimson underline on the last name line.
-const UNDERLINED_LINE_INDEX = NAME_LINES.length - 1;
 const UNDERLINE_CLASS =
   "underline decoration-crimson decoration-4 underline-offset-8 md:decoration-8";
+
+const renderNameLine = (line) => {
+  if (!HERO.underlinedPart || !line.startsWith(HERO.underlinedPart)) {
+    return line;
+  }
+
+  return (
+    <>
+      <span className={UNDERLINE_CLASS}>{HERO.underlinedPart}</span>
+      {line.slice(HERO.underlinedPart.length)}
+    </>
+  );
+};
 
 export const Hero = () => {
   return (
     <section
       id={HERO.id}
       aria-labelledby={HEADING_ID}
-      className={`${ANCHOR_OFFSET_CLASS} relative overflow-hidden`}
+      className="relative overflow-hidden"
     >
       <div
-        className={`${CONTAINER_CLASS} grid items-end gap-12 pt-14 md:grid-cols-[1fr_auto] md:pt-24`}
+        className={`${CONTAINER_CLASS} grid items-end gap-16 pt-14 md:grid-cols-[1fr_auto] md:pt-24`}
       >
-        <div className="md:pb-16">
-          <h1 id={HEADING_ID} className="text-display font-extrabold">
+        <div className="md:pb-28">
+          <h1
+            id={HEADING_ID}
+            className="text-display font-extrabold md:whitespace-nowrap"
+          >
             {NAME_LINES.map((line, index) => (
-              <span
-                key={line}
-                className={`block ${index === UNDERLINED_LINE_INDEX ? UNDERLINE_CLASS : ""}`}
-              >
+              <Fragment key={line}>
                 {index > 0 && " "}
-                {line}
-              </span>
+                <span className="block md:inline">{renderNameLine(line)}</span>
+              </Fragment>
             ))}
           </h1>
           <p className="mt-8 text-xl font-semibold">{PROFILE.role}</p>
@@ -52,7 +61,7 @@ export const Hero = () => {
         </div>
 
         {/* The card hangs over the wine band; its paper frame shows there. */}
-        <div className="relative z-20 mx-auto -mb-16 w-56 rounded-3xl bg-paper p-2 md:-mb-20 md:w-72">
+        <div className="relative z-20 mx-auto -mb-16 w-60 rounded-3xl bg-paper p-2 md:-mb-20 md:w-80 shadow-card">
           <Image
             src={PROFILE.photo.src}
             alt={PROFILE.photo.alt}
@@ -63,7 +72,12 @@ export const Hero = () => {
           />
         </div>
       </div>
-      <div aria-hidden="true" className="relative z-10 h-24 bg-wine md:h-28" />
+      {/* Mobile: top padding clears the card's overlap. Desktop: right padding keeps the row beside it. */}
+      <div className="relative z-10 bg-wine pb-8 pt-24 md:h-28 md:py-0">
+        <div className={`${CONTAINER_CLASS} flex h-full items-center md:pr-96`}>
+          <TechStack />
+        </div>
+      </div>
     </section>
   );
 };
