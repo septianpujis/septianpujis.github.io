@@ -16,3 +16,16 @@
     @apply overflow-hidden;
   }
 }
+
+/* Print as one edge-to-edge A4 sheet and keep the background colours. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    print-color-adjust: exact;
+  }
+}
