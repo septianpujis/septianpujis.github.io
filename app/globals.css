@@ -2,36 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-@import "font.css";
+@layer base {
+  ::selection {
+    @apply bg-lime text-wine;
+  }
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-wine;
+  }
 
-  --color-background: #f7ede0;
-  --color-primary: #b8621b;
-  --color-secondary: #262a56;
-  --color-neutral: #000000;
+  /* An open modal dialog stops the page behind it from scrolling. */
+  body:has(dialog[open]) {
+    @apply overflow-hidden;
+  }
 }
 
-body {
-  color: var(--color-neutral);
-  background: var(--color-background);
-}
+/* Print as one edge-to-edge A4 sheet and keep the background colours. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-sans;
-}
-
-p,
-span,
-a,
-li {
-  @apply font-serif;
+  html,
+  body {
+    print-color-adjust: exact;
+  }
 }
