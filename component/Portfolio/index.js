@@ -6,41 +6,42 @@ const PLACEHOLDER_ITEMS = Array.from(
   (_value, index) => index + 1,
 );
 
-// The first card is the featured one: navy keeps the page's colour balance.
+// First tile is featured: navy, 2x2 on md and up.
 const FEATURED_ITEM = 1;
 
-const CARD_TONE = {
+const TILE_STYLE = {
   featured: {
-    card: "bg-navy text-cream",
-    media: "bg-cream/10",
-    badge: "bg-apricot text-navy",
+    tile: "bg-navy text-cream md:col-span-2 md:row-span-2",
+    media: "aspect-video md:aspect-auto md:flex-1 bg-cream/10",
+    title: "text-2xl",
+    note: "text-cream/80",
   },
   regular: {
-    card: "bg-sand",
-    media: "bg-cream/70",
-    badge: "border border-navy",
+    tile: "bg-sand",
+    media: "aspect-video bg-cream/70",
+    title: "text-lg",
+    note: "text-navy/80",
   },
 };
 
 export const Portfolio = () => {
   return (
-    <Section id={PORTFOLIO.id} heading={PORTFOLIO.heading}>
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id={PORTFOLIO.id} heading={PORTFOLIO.heading} layout="stacked">
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
         {PLACEHOLDER_ITEMS.map((item) => {
-          const tone = item === FEATURED_ITEM ? CARD_TONE.featured : CARD_TONE.regular;
+          const style =
+            item === FEATURED_ITEM ? TILE_STYLE.featured : TILE_STYLE.regular;
 
           return (
-            <li key={item} className={`rounded-2xl p-4 ${tone.card}`}>
-              <div
-                aria-hidden="true"
-                className={`aspect-video rounded-xl ${tone.media}`}
-              />
-              <h3 className="mt-4 text-lg font-bold">
+            <li
+              key={item}
+              className={`flex flex-col rounded-2xl p-4 ${style.tile}`}
+            >
+              <div aria-hidden="true" className={`rounded-xl ${style.media}`} />
+              <h3 className={`mt-4 font-bold ${style.title}`}>
                 {`${PORTFOLIO.placeholderTitle} ${item}`}
               </h3>
-              <p
-                className={`mt-3 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${tone.badge}`}
-              >
+              <p className={`text-sm ${style.note}`}>
                 {PORTFOLIO.placeholderText}
               </p>
             </li>

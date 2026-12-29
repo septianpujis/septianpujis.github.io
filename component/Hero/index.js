@@ -9,6 +9,10 @@ import {
 } from "../Section";
 
 const HEADING_ID = headingIdFor(HERO.id);
+const NAME_LINES = PROFILE.name.split(" ");
+
+// Reflection strips on the water under the sun, widest first.
+const REFLECTION_WIDTHS = ["w-3/5", "w-2/5", "w-1/5"];
 
 export const Hero = () => {
   return (
@@ -17,26 +21,24 @@ export const Hero = () => {
       aria-labelledby={HEADING_ID}
       className={`${ANCHOR_OFFSET_CLASS} relative overflow-hidden`}
     >
-      <div aria-hidden="true" className="bg-grid absolute inset-0" />
       <div
-        className={`${CONTAINER_CLASS} relative grid items-center gap-14 py-16 md:grid-cols-[3fr_2fr] md:py-24`}
+        className={`${CONTAINER_CLASS} grid items-end gap-12 pt-14 md:grid-cols-[1fr_auto] md:pt-24`}
       >
-        <div>
-          <h1
-            id={HEADING_ID}
-            className="text-4xl font-bold leading-tight sm:text-5xl"
-          >
-            {HERO.greeting}{" "}
-            <span className="whitespace-nowrap rounded-xl bg-apricot px-2">
-              {PROFILE.name}
-            </span>
+        <div className="md:pb-16">
+          <h1 id={HEADING_ID} className="text-display font-extrabold">
+            {NAME_LINES.map((line, index) => (
+              <span key={line} className="block">
+                {index > 0 && " "}
+                {line}
+              </span>
+            ))}
           </h1>
-          <p className="mt-5 text-xl font-semibold">{PROFILE.role}</p>
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-navy/80">
+          <p className="mt-8 text-xl font-semibold">{PROFILE.role}</p>
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-navy/80">
             {HERO.summary}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <ButtonLink href={HERO.primaryCta.href} hasArrow>
+            <ButtonLink href={HERO.primaryCta.href}>
               {HERO.primaryCta.label}
             </ButtonLink>
             <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
@@ -44,10 +46,11 @@ export const Hero = () => {
             </ButtonLink>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[18rem] md:max-w-xs">
+
+        <div className="relative mx-auto h-56 w-72 md:h-72 md:w-96">
           <div
             aria-hidden="true"
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-panel bg-apricot"
+            className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-apricot md:h-96 md:w-96"
           />
           <Image
             src={PROFILE.photo.src}
@@ -55,10 +58,22 @@ export const Hero = () => {
             width={PROFILE.photo.size}
             height={PROFILE.photo.size}
             preload
-            className="relative aspect-square w-full rounded-panel border-4 border-navy object-cover"
+            className="absolute bottom-0 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full object-cover md:h-64 md:w-64"
           />
+          <div
+            aria-hidden="true"
+            className="absolute left-0 right-0 top-full z-20 mt-5 flex flex-col items-center gap-3"
+          >
+            {REFLECTION_WIDTHS.map((width) => (
+              <span
+                key={width}
+                className={`h-1.5 rounded-full bg-apricot ${width}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
+      <div aria-hidden="true" className="relative z-10 h-24 bg-navy md:h-28" />
     </section>
   );
 };

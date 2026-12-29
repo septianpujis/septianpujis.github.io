@@ -24,7 +24,6 @@ export const NAV = {
 
 export const HERO = {
   id: "hero",
-  greeting: "Hi, I'm",
   summary: "[One line on what you build and who you build it for.]",
   primaryCta: { label: "View my work", href: "#portfolio" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
@@ -45,6 +44,7 @@ export const TIMELINE = {
   entries: [
     {
       period: "[Year – present]",
+      isCurrent: true,
       title: "[Role]",
       organization: "[Company]",
       description: "[What you did there, in one sentence.]",
@@ -72,12 +72,12 @@ export const PORTFOLIO = {
   placeholderText: "Coming soon",
 };
 
-export const CTA = {
+export const CONTACT = {
   id: "contact",
-  heading: "Let's work together",
+  heading: "Get in touch",
   text: "[A short line inviting people to get in touch.]",
   email: null,
-  buttonLabel: "Send me an email",
+  buttonLabel: "Email me",
 };
 
 export const SOCIAL_LINKS = [

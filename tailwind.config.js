@@ -16,8 +16,11 @@ module.exports = {
       sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
     },
     extend: {
-      borderRadius: {
-        panel: "2rem",
+      fontSize: {
+        display: [
+          "clamp(3.5rem, 11vw, 8rem)",
+          { lineHeight: "0.9", letterSpacing: "-0.03em" },
+        ],
       },
     },
   },

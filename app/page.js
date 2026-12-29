@@ -1,6 +1,5 @@
 import {
   Bridge,
-  Cta,
   Footer,
   Hero,
   Navbar,
@@ -17,7 +16,6 @@ export default function Home() {
         <Bridge />
         <Timeline />
         <Portfolio />
-        <Cta />
       </main>
       <Footer />
     </>

@@ -1,6 +1,5 @@
 export * from "./Bridge";
 export * from "./ButtonLink";
-export * from "./Cta";
 export * from "./Footer";
 export * from "./Hero";
 export * from "./Navbar";

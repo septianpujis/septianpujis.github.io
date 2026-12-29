@@ -4,21 +4,28 @@ import { Section } from "../Section";
 export const Timeline = () => {
   return (
     <Section id={TIMELINE.id} heading={TIMELINE.heading}>
-      <ol className="space-y-12 border-l-2 border-navy">
+      <ol className="space-y-10">
         {TIMELINE.entries.map((entry, index) => (
-          <li key={`${entry.period}-${index}`} className="relative pl-8">
-            <span
-              aria-hidden="true"
-              className="absolute -left-px top-1 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-navy bg-apricot"
-            />
-            <p className="inline-block rounded-full border border-navy px-3 py-0.5 text-sm font-medium">
+          <li
+            key={`${entry.period}-${index}`}
+            className="grid gap-2 sm:grid-cols-[10rem_1fr] sm:gap-8"
+          >
+            <p className="flex items-center gap-3 font-semibold text-navy/80 sm:items-start">
               {entry.period}
+              {entry.isCurrent && (
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 shrink-0 rounded-full bg-apricot sm:mt-1.5"
+                />
+              )}
             </p>
-            <h3 className="mt-3 text-xl font-bold">{entry.title}</h3>
-            <p className="font-medium text-navy/80">{entry.organization}</p>
-            <p className="mt-2 max-w-2xl leading-relaxed">
-              {entry.description}
-            </p>
+            <div>
+              <h3 className="text-xl font-bold">{entry.title}</h3>
+              <p className="font-medium text-navy/80">{entry.organization}</p>
+              <p className="mt-2 max-w-xl leading-relaxed">
+                {entry.description}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
