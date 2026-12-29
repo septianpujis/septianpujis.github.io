@@ -2,7 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Septian Puji",
-  description: "Portofolio Page",
+  description: "Portfolio of Septian Puji, software developer",
 };
 
 export default function RootLayout({ children }) {
