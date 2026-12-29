@@ -15,9 +15,6 @@ const UNDERLINED_LINE_INDEX = NAME_LINES.length - 1;
 const UNDERLINE_CLASS =
   "underline decoration-crimson decoration-4 underline-offset-8 md:decoration-8";
 
-// Reflection strips on the water under the sun, widest first.
-const REFLECTION_WIDTHS = ["w-3/5", "w-2/5", "w-1/5"];
-
 export const Hero = () => {
   return (
     <section
@@ -54,30 +51,16 @@ export const Hero = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto h-56 w-72 md:h-72 md:w-96">
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-lime md:h-96 md:w-96"
-          />
+        {/* The card hangs over the wine band; its paper frame shows there. */}
+        <div className="relative z-20 mx-auto -mb-16 w-56 rounded-3xl bg-paper p-2 md:-mb-20 md:w-72">
           <Image
             src={PROFILE.photo.src}
             alt={PROFILE.photo.alt}
             width={PROFILE.photo.size}
             height={PROFILE.photo.size}
             preload
-            className="absolute bottom-0 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full object-cover md:h-64 md:w-64"
+            className="aspect-[9/16] w-full rounded-2xl object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="absolute left-0 right-0 top-full z-20 mt-5 flex flex-col items-center gap-3"
-          >
-            {REFLECTION_WIDTHS.map((width) => (
-              <span
-                key={width}
-                className={`h-1.5 rounded-full bg-lime ${width}`}
-              />
-            ))}
-          </div>
         </div>
       </div>
       <div aria-hidden="true" className="relative z-10 h-24 bg-wine md:h-28" />
