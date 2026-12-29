@@ -1,8 +1,6 @@
 export const CONTAINER_CLASS = "mx-auto w-full max-w-6xl px-6";
 
-// Matches the navbar height (h-16) so anchor jumps land below the sticky navbar.
-export const ANCHOR_OFFSET_CLASS = "scroll-mt-16";
-export const SECTION_CLASS = `${ANCHOR_OFFSET_CLASS} py-16 md:py-24`;
+const SECTION_CLASS = "py-16 md:py-24";
 
 export const headingIdFor = (id) => `${id}-heading`;
 
@@ -11,17 +9,22 @@ const TONE_CLASS = {
   surface: "bg-lime",
 };
 
-// "split" puts the heading in a narrow left column, the content to its right.
+// "offset": heading on its own row, content below in a right-hand column.
 const LAYOUT_CLASS = {
-  split: "grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16",
-  stacked: "grid gap-10",
+  offset: {
+    grid: "grid gap-10 md:grid-cols-[1fr_2fr] md:gap-x-16",
+    heading: "md:col-span-2",
+    content: "md:col-start-2",
+  },
+  stacked: { grid: "grid gap-10", heading: "", content: "" },
 };
 
 export const Section = ({
   id,
   heading,
   tone = "canvas",
-  layout = "split",
+  layout = "stacked",
+  isHeadingVisible = true,
   children,
 }) => {
   const headingId = headingIdFor(id);
@@ -32,11 +35,18 @@ export const Section = ({
       aria-labelledby={headingId}
       className={`${SECTION_CLASS} ${TONE_CLASS[tone]}`}
     >
-      <div className={`${CONTAINER_CLASS} ${LAYOUT_CLASS[layout]}`}>
-        <h2 id={headingId} className="text-2xl font-bold">
+      <div className={`${CONTAINER_CLASS} ${LAYOUT_CLASS[layout].grid}`}>
+        <h2
+          id={headingId}
+          className={
+            isHeadingVisible
+              ? `text-2xl font-bold ${LAYOUT_CLASS[layout].heading}`
+              : "sr-only"
+          }
+        >
           {heading}
         </h2>
-        <div>{children}</div>
+        <div className={LAYOUT_CLASS[layout].content}>{children}</div>
       </div>
     </section>
   );

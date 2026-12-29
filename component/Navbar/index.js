@@ -4,7 +4,7 @@ import { CONTAINER_CLASS } from "../Section";
 
 export const Navbar = () => {
   return (
-    <header className="sticky top-0 z-10 border-b border-lime bg-paper/90 backdrop-blur">
+    <header className="border-b border-lime">
       <div className={`${CONTAINER_CLASS} flex h-16 items-center gap-8`}>
         <a href="#hero" className="flex items-center gap-3">
           <span
