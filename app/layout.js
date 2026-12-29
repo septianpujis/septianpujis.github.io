@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata = {
   title: "Septian Puji",
-  description: "Portfolio of Septian Puji, software developer",
+  description: "Septian Puji, full stack developer. Fast websites, custom CMS and the tools behind them.",
 };
 
 export default function RootLayout({ children }) {
