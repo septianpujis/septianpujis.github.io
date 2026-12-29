@@ -110,7 +110,7 @@ const CosmeticSection = () => {
       >
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">About Me</h2>
         <p className="text-gray-600">
-          I'm a web developer with experience in full stack development. I
+          I&apos;m a web developer with experience in full stack development. I
           specialize in creating responsive and user-friendly websites using
           modern web technologies like Next.js.
         </p>
