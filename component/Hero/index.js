@@ -9,7 +9,7 @@ import { TechStack } from "../TechStack";
 const HEADING_ID = headingIdFor(HERO.id);
 const NAME_LINES = PROFILE.name.split(" ");
 const UNDERLINE_CLASS =
-  "underline decoration-crimson decoration-4 underline-offset-8 md:decoration-8";
+  "underline decoration-crimson decoration-4 underline-offset-4 md:decoration-8 md:underline-offset-8";
 
 const renderNameLine = (line) => {
   if (!HERO.underlinedPart || !line.startsWith(HERO.underlinedPart)) {
