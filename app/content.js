@@ -320,3 +320,22 @@ export const CV = {
     entries: [BACHELOR],
   },
 };
+
+// Every public page; sitemap.xml and llms.txt both list these.
+export const SITE_PAGES = [
+  {
+    label: "Portfolio",
+    path: HOME_PATH,
+    note: "One-page portfolio: about, timeline, projects and contact.",
+  },
+  {
+    label: "CV",
+    path: CV_PATH,
+    note: "Printable CV with skills, work experience and education.",
+  },
+];
+
+// /llms.txt, the plain-text summary for AI crawlers; the rest of it is built from the copy above.
+export const LLMS_TXT = {
+  pagesHeading: "Pages",
+};
