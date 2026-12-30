@@ -5,6 +5,8 @@ import { CONTAINER_CLASS, headingIdFor } from "../Section";
 const HEADING_ID = headingIdFor(CONTACT.id);
 const CURRENT_YEAR = new Date().getFullYear();
 const PUBLISHED_SOCIAL_LINKS = SOCIAL_LINKS.filter((link) => link.href);
+const TEXT_LINK_CLASS =
+  "font-semibold underline decoration-lime decoration-2 underline-offset-4 hover:text-lime";
 
 // The page ends on a wine band; focus outlines turn paper here.
 export const Footer = () => {
@@ -21,8 +23,8 @@ export const Footer = () => {
         >
           {CONTACT.text}
         </h2>
-        {CONTACT.email && (
-          <div className="mt-10 md:mt-12">
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6 md:mt-12">
+          {CONTACT.email && (
             <ButtonLink
               href={`mailto:${CONTACT.email}`}
               variant="light"
@@ -30,8 +32,14 @@ export const Footer = () => {
             >
               {CONTACT.buttonLabel}
             </ButtonLink>
-          </div>
-        )}
+          )}
+          <a
+            href={CONTACT.cvLink.href}
+            className={`inline-block py-2 text-lg ${TEXT_LINK_CLASS}`}
+          >
+            {CONTACT.cvLink.label}
+          </a>
+        </div>
         <div className="mt-20 flex flex-col-reverse gap-6 border-t border-paper/20 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-28">
           <p className="text-sm text-paper/70">
             {`© ${CURRENT_YEAR} ${PROFILE.name}`}
@@ -44,7 +52,7 @@ export const Footer = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold underline decoration-lime decoration-2 underline-offset-4 hover:text-lime"
+                    className={TEXT_LINK_CLASS}
                   >
                     {link.label}
                   </a>

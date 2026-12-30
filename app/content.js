@@ -57,11 +57,12 @@ export const SOCIAL_IMAGE = {
 };
 
 export const NAV = {
-  label: "Sections",
+  label: "Main",
   links: [
     { label: "About", href: "#about" },
     { label: "Timeline", href: "#timeline" },
     { label: "Portfolio", href: "#portfolio" },
+    { label: "CV", href: CV_PATH },
   ],
   cta: { label: "Let's chat", href: "#contact" },
 };
@@ -205,6 +206,8 @@ export const CONTACT = {
   text: "Open to frontend and full stack roles. If your team needs someone who ships, let's talk.",
   email: EMAIL,
   buttonLabel: "Email me",
+  // The navbar links hide on phones, so the CV is linked here too.
+  cvLink: { label: "Or read my CV", href: CV_PATH },
 };
 
 export const SOCIAL_LINKS = [
