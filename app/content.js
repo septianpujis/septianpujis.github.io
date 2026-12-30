@@ -3,7 +3,10 @@
 const EMAIL = "septianpujipuji@gmail.com";
 const GITHUB_URL = "https://github.com/septianpujis/";
 const LINKEDIN_URL = "https://www.linkedin.com/in/septianpujis/";
-const SITE_URL = "https://septianpujis.github.io/";
+export const SITE_URL = "https://septianpujis.github.io/";
+export const HOME_PATH = "/";
+// Trailing slash matches trailingSlash: true in next.config.js.
+export const CV_PATH = "/print-cv/";
 
 const COMMSULT_JOB = {
   period: "2022 – 2026",
@@ -32,6 +35,24 @@ export const PROFILE = {
     size: 800,
   },
   monogram: "SP",
+};
+
+const TAGLINE = "Fast websites, custom CMS and the tools behind them.";
+
+// Page title, search snippet and the link preview on LinkedIn, X and chat apps.
+export const SITE_META = {
+  title: PROFILE.name,
+  description: `${PROFILE.name}, full stack developer. ${TAGLINE}`,
+  socialTitle: `${PROFILE.name}, ${PROFILE.role}`,
+  socialTagline: TAGLINE,
+};
+
+// Generated at build time by app/og-image.png/route.js; 1200x630 is the size LinkedIn and X crop to.
+export const SOCIAL_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: SITE_META.socialTitle,
 };
 
 export const NAV = {
@@ -198,7 +219,7 @@ export const CV = {
   documentTitle: `${PROFILE.name} – CV`,
   printLabel: "Print or save as PDF",
   printHint: "Choose A4, no margins, and turn on background graphics.",
-  backLink: { label: "Back to portfolio", href: "/" },
+  backLink: { label: "Back to portfolio", href: HOME_PATH },
   profile: {
     heading: "Profile",
     text: "Full stack developer with five years of building for the web, about 65% frontend and 35% backend. I build fast, multilingual websites with Next.js and React, the Strapi CMS behind them, and tools that automate routine work, including MCP servers that let Claude work safely with live content. I use Claude Code as a pair programmer, not an autopilot: I plan the change, review every diff, and let the tests and linter decide.",

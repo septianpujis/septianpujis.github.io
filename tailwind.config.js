@@ -1,4 +1,6 @@
-const WINE_RGB = "110 26 55";
+const THEME_COLORS = require("./theme-colors");
+
+const { WINE_RGB } = THEME_COLORS;
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -11,11 +13,11 @@ module.exports = {
   theme: {
     colors: {
       transparent: "transparent",
-      paper: "#F7F9F1",
+      paper: THEME_COLORS.paper,
       wine: `rgb(${WINE_RGB} / <alpha-value>)`,
-      crimson: "#AE2448",
-      teal: "#72BAA9",
-      lime: "#D5E7B5",
+      crimson: THEME_COLORS.crimson,
+      teal: THEME_COLORS.teal,
+      lime: THEME_COLORS.lime,
     },
     fontFamily: {
       sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
