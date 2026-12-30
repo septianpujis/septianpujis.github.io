@@ -201,6 +201,15 @@ export const PORTFOLIO = {
   ],
 };
 
+const BACK_TO_PORTFOLIO_LINK = { label: "Back to portfolio", href: HOME_PATH };
+
+// GitHub Pages serves out/404.html for any unknown address.
+export const NOT_FOUND = {
+  title: "Page not found",
+  text: "There is nothing at this address. Everything lives on the portfolio page.",
+  backLink: BACK_TO_PORTFOLIO_LINK,
+};
+
 export const CONTACT = {
   id: "contact",
   text: "Open to frontend and full stack roles. If your team needs someone who ships, let's talk.",
@@ -223,7 +232,7 @@ export const CV = {
   documentTitle: `${PROFILE.name} – CV`,
   printLabel: "Print or save as PDF",
   printHint: "Choose A4, no margins, and turn on background graphics.",
-  backLink: { label: "Back to portfolio", href: HOME_PATH },
+  backLink: BACK_TO_PORTFOLIO_LINK,
   profile: {
     heading: "Profile",
     text: "Full stack developer with five years of building for the web, about 65% frontend and 35% backend. I build fast, multilingual websites with Next.js and React, the Strapi CMS behind them, and tools that automate routine work, including MCP servers that let Claude work safely with live content. I use Claude Code as a pair programmer, not an autopilot: I plan the change, review every diff, and let the tests and linter decide.",
