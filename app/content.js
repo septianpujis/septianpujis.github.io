@@ -7,6 +7,7 @@ export const SITE_URL = "https://septianpujis.github.io/";
 export const HOME_PATH = "/";
 // Trailing slash matches trailingSlash: true in next.config.js.
 export const CV_PATH = "/print-cv/";
+export const SITEMAP_PATH = "/sitemap.xml";
 
 const COMMSULT_JOB = {
   period: "2022 – 2026",
