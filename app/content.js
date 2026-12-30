@@ -21,7 +21,7 @@ const EVOTECH_JOB = {
   description:
     "Built web and Android apps end to end, from the database to the screen.",
 };
-const BACHELOR = {
+export const BACHELOR = {
   period: "2016 – 2021",
   title: "Bachelor of Informatics Engineering",
   organization: "UIN Syarif Hidayatullah Jakarta",
