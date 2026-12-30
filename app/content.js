@@ -3,7 +3,11 @@
 const EMAIL = "septianpujipuji@gmail.com";
 const GITHUB_URL = "https://github.com/septianpujis/";
 const LINKEDIN_URL = "https://www.linkedin.com/in/septianpujis/";
-const SITE_URL = "https://septianpujis.github.io/";
+export const SITE_URL = "https://septianpujis.github.io/";
+export const HOME_PATH = "/";
+// Trailing slash matches trailingSlash: true in next.config.js.
+export const CV_PATH = "/print-cv/";
+export const SITEMAP_PATH = "/sitemap.xml";
 
 const COMMSULT_JOB = {
   period: "2022 – 2026",
@@ -17,7 +21,7 @@ const EVOTECH_JOB = {
   description:
     "Built web and Android apps end to end, from the database to the screen.",
 };
-const BACHELOR = {
+export const BACHELOR = {
   period: "2016 – 2021",
   title: "Bachelor of Informatics Engineering",
   organization: "UIN Syarif Hidayatullah Jakarta",
@@ -34,12 +38,31 @@ export const PROFILE = {
   monogram: "SP",
 };
 
+const TAGLINE = "Fast websites, custom CMS and the tools behind them.";
+
+// Page title, search snippet and the link preview on LinkedIn, X and chat apps.
+export const SITE_META = {
+  title: PROFILE.name,
+  description: `${PROFILE.name}, full stack developer. ${TAGLINE}`,
+  socialTitle: `${PROFILE.name}, ${PROFILE.role}`,
+  socialTagline: TAGLINE,
+};
+
+// Generated at build time by app/og-image.png/route.js; 1200x630 is the size LinkedIn and X crop to.
+export const SOCIAL_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: SITE_META.socialTitle,
+};
+
 export const NAV = {
-  label: "Sections",
+  label: "Main",
   links: [
     { label: "About", href: "#about" },
     { label: "Timeline", href: "#timeline" },
     { label: "Portfolio", href: "#portfolio" },
+    { label: "CV", href: CV_PATH },
   ],
   cta: { label: "Let's chat", href: "#contact" },
 };
@@ -178,11 +201,22 @@ export const PORTFOLIO = {
   ],
 };
 
+const BACK_TO_PORTFOLIO_LINK = { label: "Back to portfolio", href: HOME_PATH };
+
+// GitHub Pages serves out/404.html for any unknown address.
+export const NOT_FOUND = {
+  title: "Page not found",
+  text: "There is nothing at this address. Everything lives on the portfolio page.",
+  backLink: BACK_TO_PORTFOLIO_LINK,
+};
+
 export const CONTACT = {
   id: "contact",
   text: "Open to frontend and full stack roles. If your team needs someone who ships, let's talk.",
   email: EMAIL,
   buttonLabel: "Email me",
+  // The navbar links hide on phones, so the CV is linked here too.
+  cvLink: { label: "Or read my CV", href: CV_PATH },
 };
 
 export const SOCIAL_LINKS = [
@@ -198,7 +232,7 @@ export const CV = {
   documentTitle: `${PROFILE.name} – CV`,
   printLabel: "Print or save as PDF",
   printHint: "Choose A4, no margins, and turn on background graphics.",
-  backLink: { label: "Back to portfolio", href: "/" },
+  backLink: BACK_TO_PORTFOLIO_LINK,
   profile: {
     heading: "Profile",
     text: "Full stack developer with five years of building for the web, about 65% frontend and 35% backend. I build fast, multilingual websites with Next.js and React, the Strapi CMS behind them, and tools that automate routine work, including MCP servers that let Claude work safely with live content. I use Claude Code as a pair programmer, not an autopilot: I plan the change, review every diff, and let the tests and linter decide.",
@@ -285,4 +319,23 @@ export const CV = {
     heading: "Education",
     entries: [BACHELOR],
   },
+};
+
+// Every public page; sitemap.xml and llms.txt both list these.
+export const SITE_PAGES = [
+  {
+    label: "Portfolio",
+    path: HOME_PATH,
+    note: "One-page portfolio: about, timeline, projects and contact.",
+  },
+  {
+    label: "CV",
+    path: CV_PATH,
+    note: "Printable CV with skills, work experience and education.",
+  },
+];
+
+// /llms.txt, the plain-text summary for AI crawlers; the rest of it is built from the copy above.
+export const LLMS_TXT = {
+  pagesHeading: "Pages",
 };
