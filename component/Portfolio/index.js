@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { PORTFOLIO } from "@/app/content";
 import { MOTION_CLASS } from "../ButtonLink";
 import { ProjectDialog } from "../ProjectDialog";
@@ -29,17 +31,25 @@ const TILE_STYLE = {
   },
 };
 
-export const Portfolio = () => {
+export const Portfolio = async () => {
+  const t = await getTranslations("home.portfolio");
+  const projects = PORTFOLIO.items.map((item) => ({
+    ...item,
+    title: t(`items.${item.key}.title`),
+    text: t(`items.${item.key}.text`),
+    details: t.raw(`items.${item.key}.details`),
+  }));
+
   return (
-    <Section id={PORTFOLIO.id} heading={PORTFOLIO.heading}>
+    <Section id={PORTFOLIO.id} heading={t("heading")}>
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
-        {PORTFOLIO.items.map((item, index) => {
+        {projects.map((item, index) => {
           const style =
             index === FEATURED_INDEX ? TILE_STYLE.featured : TILE_STYLE.regular;
 
           return (
             <li
-              key={item.title}
+              key={item.key}
               className={`relative flex cursor-pointer flex-col rounded-2xl p-4 ${TILE_FEEDBACK_CLASS} ${style.tile}`}
             >
               <div
@@ -47,7 +57,7 @@ export const Portfolio = () => {
               >
                 <StackIcons
                   names={item.stack}
-                  label={PORTFOLIO.stackLabel}
+                  label={t("stackLabel")}
                   className={style.icons}
                   iconClassName={style.icon}
                 />
@@ -68,9 +78,9 @@ export const Portfolio = () => {
               </div>
               <ProjectDialog
                 project={item}
-                closeLabel={PORTFOLIO.closeLabel}
-                linksLabel={PORTFOLIO.linksLabel}
-                stackLabel={PORTFOLIO.stackLabel}
+                closeLabel={t("closeLabel")}
+                linksLabel={t("linksLabel")}
+                stackLabel={t("stackLabel")}
                 titleClassName={`mt-4 font-bold ${style.title}`}
               />
               <p className={`text-sm ${style.note}`}>{item.text}</p>

@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { Fragment } from "react";
 
+import { getLocale, getTranslations } from "next-intl/server";
+
 import { HERO, PROFILE } from "@/app/content";
+import { localizedPath } from "@/i18n/routing";
 import { ButtonLink } from "../ButtonLink";
 import { CONTAINER_CLASS, headingIdFor } from "../Section";
 import { TechStack } from "../TechStack";
@@ -24,7 +27,11 @@ const renderNameLine = (line) => {
   );
 };
 
-export const Hero = () => {
+export const Hero = async () => {
+  const t = await getTranslations("home.hero");
+  const tProfile = await getTranslations("common.profile");
+  const primaryCtaHref = localizedPath(HERO.primaryCtaHref, await getLocale());
+
   return (
     <section
       id={HERO.id}
@@ -46,16 +53,14 @@ export const Hero = () => {
               </Fragment>
             ))}
           </h1>
-          <p className="mt-8 text-xl font-semibold">{PROFILE.role}</p>
+          <p className="mt-8 text-xl font-semibold">{tProfile("role")}</p>
           <p className="mt-3 max-w-md text-lg leading-relaxed text-wine/80">
-            {HERO.summary}
+            {t("summary")}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <ButtonLink href={HERO.primaryCta.href}>
-              {HERO.primaryCta.label}
-            </ButtonLink>
-            <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
-              {HERO.secondaryCta.label}
+            <ButtonLink href={primaryCtaHref}>{t("primaryCta")}</ButtonLink>
+            <ButtonLink href={HERO.secondaryCtaHref} variant="secondary">
+              {t("secondaryCta")}
             </ButtonLink>
           </div>
         </div>
@@ -64,7 +69,7 @@ export const Hero = () => {
         <div className="relative z-20 mx-auto -mb-16 w-60 rounded-3xl bg-paper p-2 md:-mb-20 md:w-80 shadow-card">
           <Image
             src={PROFILE.photo.src}
-            alt={PROFILE.photo.alt}
+            alt={tProfile("photoAlt")}
             width={PROFILE.photo.size}
             height={PROFILE.photo.size}
             preload

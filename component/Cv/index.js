@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { CV, PROFILE } from "@/app/content";
+import { CV, CV_HREF, PROFILE } from "@/app/content";
+import { localizedPath } from "@/i18n/routing";
+import { LanguageSwitcher } from "../LanguageSwitcher";
 import { PrintButton } from "./PrintButton";
 
 const URL_PREFIX_PATTERN = /^(https?:\/\/)?(www\.)?/;
@@ -36,28 +39,33 @@ const MainSection = ({ heading, children }) => (
   </section>
 );
 
-const EntryHeader = ({ title, organization, period }) => (
+const EntryHeader = ({ title, entry }) => (
   <div className="relative">
     <span
       aria-hidden="true"
       className="absolute -left-[7.6mm] top-[1.4mm] h-[2.4mm] w-[2.4mm] rounded-full border-2 border-wine bg-paper"
     />
     <div className="flex items-baseline justify-between gap-4">
-      <h3 className="text-[10.5pt] font-bold">{organization}</h3>
-      <p className="shrink-0 text-[9pt] font-semibold">{period}</p>
+      <h3 className="text-[10.5pt] font-bold">
+        <a href={entry.url} className="underline-offset-2 hover:underline">
+          {entry.organization}
+        </a>
+      </h3>
+      <p className="shrink-0 text-[9pt] font-semibold">{entry.period}</p>
     </div>
     <p className="text-[9.5pt] font-medium text-wine/80">{title}</p>
   </div>
 );
 
-const ContactList = () => {
-  const items = CV.contact.items.filter((item) => item.value);
+const ContactList = async () => {
+  const t = await getTranslations("cv.contact.labels");
+  const items = CV.contactItems.filter((item) => item.value);
 
   return (
     <dl className="space-y-[2mm] text-[8.5pt]">
       {items.map((item) => (
-        <div key={item.label}>
-          <dt className="font-bold">{item.label}</dt>
+        <div key={item.key}>
+          <dt className="font-bold">{t(item.key)}</dt>
           <dd className="break-words">
             {item.href ? (
               <a
@@ -76,119 +84,149 @@ const ContactList = () => {
   );
 };
 
-const SkillGroups = () => (
-  <div className="space-y-[3mm] text-[8.5pt]">
-    {CV.skills.groups.map((group) => (
-      <div key={group.label}>
-        <h3 className="font-bold">{group.label}</h3>
-        <p className="leading-snug">{group.items.join(", ")}</p>
-      </div>
-    ))}
-  </div>
-);
+const SkillGroups = async () => {
+  const t = await getTranslations("cv.skills.groups");
 
-const Sidebar = () => (
-  <aside className="bg-lime px-[8mm] pb-[10mm] pt-[30mm]">
-    <SidebarSection heading={CV.contact.heading}>
-      <ContactList />
-    </SidebarSection>
-    <SidebarSection heading={CV.skills.heading}>
-      <SkillGroups />
-    </SidebarSection>
-    {CV.languages.items.length > 0 && (
-      <SidebarSection heading={CV.languages.heading}>
-        <ul className="space-y-[1mm] text-[8.5pt]">
-          {CV.languages.items.map((language) => (
-            <li key={language}>{language}</li>
-          ))}
-        </ul>
+  return (
+    <div className="space-y-[3mm] text-[8.5pt]">
+      {CV.skillGroups.map((group) => (
+        <div key={group.key}>
+          <h3 className="font-bold">{t(group.key)}</h3>
+          <p className="leading-snug">{group.items.join(", ")}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Sidebar = async () => {
+  const t = await getTranslations("cv");
+
+  return (
+    <aside className="bg-lime px-[8mm] pb-[10mm] pt-[30mm]">
+      <SidebarSection heading={t("contact.heading")}>
+        <ContactList />
       </SidebarSection>
-    )}
-  </aside>
-);
-
-const MainColumn = () => (
-  <div className="px-[9mm] pb-[10mm] pt-[9mm]">
-    <MainSection heading={CV.profile.heading}>
-      <p className="text-[9pt] leading-relaxed">{CV.profile.text}</p>
-    </MainSection>
-
-    <MainSection heading={CV.experience.heading}>
-      {CV.experience.entries.map((entry) => (
-        <article key={entry.organization}>
-          <EntryHeader {...entry} />
-          <ul className="mt-[1.5mm] list-disc space-y-[0.8mm] pl-[4.5mm] text-[8.8pt] leading-snug">
-            {entry.bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
+      <SidebarSection heading={t("skills.heading")}>
+        <SkillGroups />
+      </SidebarSection>
+      {CV.languages.length > 0 && (
+        <SidebarSection heading={t("languages.heading")}>
+          <ul className="space-y-[1mm] text-[8.5pt]">
+            {CV.languages.map((language) => (
+              <li key={language}>{language}</li>
             ))}
           </ul>
-        </article>
-      ))}
-    </MainSection>
+        </SidebarSection>
+      )}
+    </aside>
+  );
+};
 
-    <MainSection heading={CV.projects.heading}>
-      {CV.projects.items.map((project) => (
-        <article key={project.title} className="text-[8.8pt] leading-snug">
-          <h3 className="text-[10pt] font-bold">{project.title}</h3>
-          <p>{project.text}</p>
-        </article>
-      ))}
-    </MainSection>
+const MainColumn = async () => {
+  const t = await getTranslations("cv");
+  const tJobs = await getTranslations("common.jobs");
+  const tProjects = await getTranslations("home.portfolio.items");
+  const bulletsFor = (key) =>
+    t.has(`experience.bullets.${key}`)
+      ? t.raw(`experience.bullets.${key}`)
+      : [tJobs(`${key}.summary`)];
 
-    <MainSection heading={CV.education.heading}>
-      {CV.education.entries.map((entry) => (
-        <article key={entry.title}>
-          <EntryHeader {...entry} />
-        </article>
-      ))}
-    </MainSection>
-  </div>
-);
+  return (
+    <div className="px-[9mm] pb-[10mm] pt-[9mm]">
+      <MainSection heading={t("profile.heading")}>
+        <p className="text-[9pt] leading-relaxed">{t("profile.text")}</p>
+      </MainSection>
 
-const Toolbar = () => (
-  <div className="mx-auto mb-6 flex w-[210mm] max-w-full flex-wrap items-center justify-between gap-4 print:hidden">
-    <Link
-      href={CV.backLink.href}
-      className="font-semibold underline underline-offset-4"
-    >
-      {CV.backLink.label}
-    </Link>
-    <div className="flex items-center gap-4">
-      <p className="text-sm text-wine/80">{CV.printHint}</p>
-      <PrintButton label={CV.printLabel} />
+      <MainSection heading={t("experience.heading")}>
+        {CV.experience.map((entry) => (
+          <article key={entry.key}>
+            <EntryHeader entry={entry} title={tJobs(`${entry.key}.title`)} />
+            <ul className="mt-[1.5mm] list-disc space-y-[0.8mm] pl-[4.5mm] text-[8.8pt] leading-snug">
+              {bulletsFor(entry.key).map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </MainSection>
+
+      <MainSection heading={t("projects.heading")}>
+        {CV.projectKeys.map((key) => (
+          <article key={key} className="text-[8.8pt] leading-snug">
+            <h3 className="text-[10pt] font-bold">
+              {tProjects(`${key}.title`)}
+            </h3>
+            <p>{tProjects(`${key}.text`)}</p>
+          </article>
+        ))}
+      </MainSection>
+
+      <MainSection heading={t("education.heading")}>
+        {CV.education.map((entry) => (
+          <article key={entry.key}>
+            <EntryHeader entry={entry} title={tJobs(`${entry.key}.title`)} />
+          </article>
+        ))}
+      </MainSection>
     </div>
-  </div>
-);
+  );
+};
+
+const Toolbar = async () => {
+  const t = await getTranslations("cv");
+  const homeHref = localizedPath("/", await getLocale());
+
+  return (
+    <div className="mx-auto mb-6 flex w-[210mm] max-w-full flex-wrap items-center justify-between gap-4 print:hidden">
+      <Link
+        href={homeHref}
+        className="font-semibold underline underline-offset-4"
+      >
+        {t("backLabel")}
+      </Link>
+      <div className="flex items-center gap-4">
+        <LanguageSwitcher href={CV_HREF} />
+        <p className="text-sm text-wine/80">{t("printHint")}</p>
+        <PrintButton label={t("printLabel")} />
+      </div>
+    </div>
+  );
+};
 
 // One A4 sheet; the DOM order (header, sidebar, main) is the order ATS parsers read.
-export const CvSheet = () => (
-  <div className="min-h-screen bg-wine/10 px-4 py-10 print:bg-paper print:p-0">
-    <Toolbar />
-    <article
-      className={`mx-auto grid min-h-[297mm] w-[210mm] grid-rows-[auto_1fr] overflow-hidden bg-paper shadow-2xl print:shadow-none ${SHEET_COLUMNS_CLASS}`}
-    >
-      <header
-        className={`relative col-span-2 grid h-[42mm] bg-wine text-paper ${SHEET_COLUMNS_CLASS}`}
+export const CvSheet = async () => {
+  const tProfile = await getTranslations("common.profile");
+
+  return (
+    <div className="min-h-screen bg-wine/10 px-4 py-10 print:bg-paper print:p-0">
+      <Toolbar />
+      <article
+        className={`mx-auto grid min-h-[297mm] w-[210mm] grid-rows-[auto_1fr] overflow-hidden bg-paper shadow-2xl print:shadow-none ${SHEET_COLUMNS_CLASS}`}
       >
-        <Image
-          src={PROFILE.photo.src}
-          alt={PROFILE.photo.alt}
-          width={PROFILE.photo.size}
-          height={PROFILE.photo.size}
-          preload
-          className={`absolute left-[12mm] top-[12mm] z-10 rounded-full border-[1.5mm] border-paper object-cover ${PHOTO_SIZE_CLASS}`}
-        />
-        <div className="col-start-2 flex flex-col justify-center px-[9mm]">
-          <h1 className="text-[30pt] font-extrabold uppercase leading-none tracking-wide">
-            {PROFILE.name}
-          </h1>
-          <p className="mt-[3mm] text-[13pt] font-medium uppercase tracking-[0.12em] text-lime">
-            {PROFILE.role}
-          </p>
-        </div>
-      </header>
-      <Sidebar />
-      <MainColumn />
-    </article>
-  </div>
-);
+        <header
+          className={`relative col-span-2 grid h-[42mm] bg-wine text-paper ${SHEET_COLUMNS_CLASS}`}
+        >
+          <Image
+            src={PROFILE.photo.src}
+            alt={tProfile("photoAlt")}
+            width={PROFILE.photo.size}
+            height={PROFILE.photo.size}
+            preload
+            className={`absolute left-[12mm] top-[12mm] z-10 rounded-full border-[1.5mm] border-paper object-cover ${PHOTO_SIZE_CLASS}`}
+          />
+          <div className="col-start-2 flex flex-col justify-center px-[9mm]">
+            <h1 className="text-[30pt] font-extrabold uppercase leading-none tracking-wide">
+              {PROFILE.name}
+            </h1>
+            <p className="mt-[3mm] text-[13pt] font-medium uppercase tracking-[0.12em] text-lime">
+              {tProfile("role")}
+            </p>
+          </div>
+        </header>
+        <Sidebar />
+        <MainColumn />
+      </article>
+    </div>
+  );
+};

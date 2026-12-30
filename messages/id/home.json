@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "summary": "Saya membangun website yang cepat beserta tool di baliknya, dari halaman yang dilihat orang sampai CMS yang mengisinya.",
+    "primaryCta": "Lihat CV",
+    "secondaryCta": "Hubungi saya"
+  },
+  "bridge": {
+    "heading": "Tentang saya",
+    "paragraphs": [
+      "Saya full stack developer dengan **lima tahun pengalaman membangun untuk web**. Porsinya sekitar **65% frontend, 35% backend**: yang paling saya pedulikan adalah apa yang dilihat dan disentuh orang, dan saya membangun backend yang membuatnya tetap berjalan.",
+      "Sehari-hari itu berarti **Next.js dan React** di depan, **Strapi dan Node.js** di belakangnya. Dan kalau saya mengerjakan sesuatu dua kali, **saya otomatiskan**: ekstensi browser, script satu perintah, dan tool AI agent yang mengambil alih pekerjaan rutin tim."
+    ]
+  },
+  "timeline": {
+    "heading": "Perjalanan"
+  },
+  "portfolio": {
+    "heading": "Portofolio",
+    "closeLabel": "Tutup",
+    "stackLabel": "Dibangun dengan",
+    "linksLabel": "Situs live",
+    "items": {
+      "websites": {
+        "title": "10 website perusahaan",
+        "text": "Sepuluh situs perusahaan dan produk yang live dengan Next.js dan React, dalam bahasa Jerman, Inggris, dan Indonesia. Lebih dari separuh seluruh commit-nya dari saya.",
+        "details": [
+          "Sepuluh situs perusahaan dan produk di Eropa dan Asia, masing-masing dengan konten, bahasa, dan siklus rilisnya sendiri.",
+          "Saya membangun dan memeliharanya dengan Next.js dan React, next-intl untuk bahasa Jerman, Inggris, dan Indonesia, konten dari CMS, library komponen bersama, test Playwright, dan deploy Docker lewat Bitbucket pipelines.",
+          "Lebih dari separuh commit di sepuluh situs itu milik saya: sekitar 4.500 dari 7.900."
+        ]
+      },
+      "cms": {
+        "title": "CMS khusus untuk 10 website",
+        "text": "CMS headless dengan Strapi di balik setiap halaman, artikel blog, event, dan daftar produk. Editor publikasi sendiri; developer tidak perlu turun tangan.",
+        "details": [
+          "Konten sepuluh website tersebar di sistem internal dan di dalam kode, jadi sebagian besar perubahan harus menunggu developer.",
+          "Saya developer utama CMS headless dengan Strapi 5 dan PostgreSQL: 11 tipe konten untuk halaman, artikel blog, event, pembicara, dan katalog produk, single sign-on untuk staf, penyimpanan gambar di cloud, dan dokumentasi API. Lalu saya memindahkan konten yang sudah ada, situs demi situs.",
+          "Editor mempublikasikan halaman, artikel, dan event sendiri. Staging menampilkan draf, production hanya menampilkan yang sudah dipublikasikan."
+        ]
+      },
+      "mcp": {
+        "title": "MCP server untuk Claude",
+        "text": "Membuat Claude bisa menyusun draf artikel blog, memperbarui event, dan menjalankan pengecekan website langsung di CMS, dengan persetujuan orang untuk setiap perubahan.",
+        "details": [
+          "Tim marketing dan desain ingin mengubah konten dan halaman sendiri, tapi setiap perubahan harus lewat developer.",
+          "Saya membangun Website Studio, MCP server yang membuat non-developer bisa meminta perubahan website ke Claude dan melihatnya di preview beserta screenshot, dengan undo dan satu pull request per situs untuk direview developer. Saya juga menambahkan tool CMS yang membuat Claude bisa membaca dan mengedit artikel blog per blok, dan ikut berkontribusi pada server yang mengecek situs untuk masalah SEO, aksesibilitas, dan performa.",
+          "Pengaman diutamakan: setiap perubahan dicek terhadap aturan situs, disimpan sebagai satu langkah, dan direview developer di pull request sebelum live."
+        ]
+      },
+      "uiLibrary": {
+        "title": "UI library bersama",
+        "text": "Satu paket komponen React yang dipakai di semua situs. Perbaiki sekali, semua situs ikut mendapatkannya.",
+        "details": [
+          "Sepuluh situs butuh navbar, footer, cookie consent, dan form kontak yang sama, dan salinan-salinannya lama-lama berbeda.",
+          "Saya membangun paket komponen React berisi 39 komponen, dari tombol dan modal sampai navbar, footer, cookie consent, form kontak, dan pengganti bahasa. Paket ini dipublikasikan ke npm registry privat dan mendukung React 18 dan 19.",
+          "Belasan proyek situs memasangnya, jadi perbaikan atau komponen baru sampai ke semuanya cukup dengan naik versi."
+        ]
+      },
+      "commpare": {
+        "title": "Commpare",
+        "text": "Ekstensi Chrome yang menumpuk gambar desain di atas halaman live, agar selisih piksel mudah terlihat.",
+        "details": [
+          "Mengecek hasil build terhadap desain berarti bolak-balik antara file desain dan browser.",
+          "Sebuah ekstensi Chrome: unggah atau tempel gambar desain, lalu geser, ubah ukuran, putar, dan atur transparansinya di atas halaman live. Overlay tetap di tempatnya walau halaman dimuat ulang.",
+          "Selisih jarak dan perataan langsung terlihat, di halaman yang sebenarnya."
+        ]
+      },
+      "imageCompressor": {
+        "title": "Kompresor gambar",
+        "text": "Tool command-line yang mengompres satu folder gambar sekaligus ke WebP atau AVIF, dengan kualitas dan ukuran pilihan Anda.",
+        "details": [
+          "Halaman web butuh gambar yang kecil, dan mengompresnya satu per satu itu lambat.",
+          "Tool command-line Node.js berbasis sharp. Arahkan ke sebuah folder dan tool ini mengompres semua gambar secara paralel, mengubahnya ke WebP, AVIF, PNG, atau JPEG, dan mengubah skala berdasarkan persentase.",
+          "Satu perintah mengubah satu folder foto menjadi file siap web."
+        ]
+      }
+    }
+  }
+}

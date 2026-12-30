@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "summary": "I build fast websites and the tools behind them, from the page people see to the CMS that feeds it.",
+    "primaryCta": "View CV",
+    "secondaryCta": "Get in touch"
+  },
+  "bridge": {
+    "heading": "About me",
+    "paragraphs": [
+      "I'm a full stack developer with **five years of shipping for the web**. My split is about **65% frontend, 35% backend**: I care most about what people see and touch, and I build the backend that keeps it running.",
+      "Day to day that means **Next.js and React** up front, **Strapi and Node.js** behind them. And if I do something twice, **I automate it**: browser extensions, one-command scripts, and AI agent tools that take the busywork off the team."
+    ]
+  },
+  "timeline": {
+    "heading": "Timeline"
+  },
+  "portfolio": {
+    "heading": "Portfolio",
+    "closeLabel": "Close",
+    "stackLabel": "Built with",
+    "linksLabel": "Live sites",
+    "items": {
+      "websites": {
+        "title": "10 company websites",
+        "text": "Ten live company and product sites on Next.js and React, in German, English and Indonesian. I made over half of all their commits.",
+        "details": [
+          "Ten company and product sites across Europe and Asia, each with its own content, languages and release cycle.",
+          "I built and maintained them on Next.js and React, with next-intl for German, English and Indonesian, content from the CMS, the shared component library, Playwright tests, and Docker deploys through Bitbucket pipelines.",
+          "Over half of all commits across the ten sites are mine: about 4,500 of 7,900."
+        ]
+      },
+      "cms": {
+        "title": "Custom CMS for 10 websites",
+        "text": "A headless Strapi CMS behind every page, blog post, event and product listing. Editors publish on their own; developers stay out of the way.",
+        "details": [
+          "Content for ten websites was spread across an internal system and the code itself, so most edits waited on a developer.",
+          "I was the main developer of a headless CMS on Strapi 5 and PostgreSQL: 11 content types for pages, blog posts, events, speakers and a product catalog, single sign-on for staff, cloud image storage and API docs. Then I moved the existing content over, site by site.",
+          "Editors publish pages, posts and events themselves. Staging shows drafts, production shows only what is published."
+        ]
+      },
+      "mcp": {
+        "title": "MCP servers for Claude",
+        "text": "Let Claude draft blog posts, update events and run website checks straight in the CMS, with a person approving every change.",
+        "details": [
+          "Marketing and design wanted to change content and pages themselves, but every change went through developers.",
+          "I built Website Studio, an MCP server that lets non-developers ask Claude for a website change and see it on a preview with a screenshot, with undo and one pull request per site for developers to review. I also added CMS tools that let Claude read and edit blog posts block by block, and contributed to a server that checks sites for SEO, accessibility and performance issues.",
+          "Guardrails come first: every change is checked against the site's rules, saved as a step, and reviewed by a developer in a pull request before it goes live."
+        ]
+      },
+      "uiLibrary": {
+        "title": "Shared UI library",
+        "text": "One React component package used across all the sites. Fix it once, every site gets it.",
+        "details": [
+          "Ten sites need the same navbar, footer, cookie consent and contact form, and copies drift apart.",
+          "I built a React component package with 39 components, from buttons and modals to the navbar, footer, cookie consent, contact form and language switcher. It is published to a private npm registry and supports React 18 and 19.",
+          "A dozen site projects install it, so a fix or a new component reaches all of them with a version bump."
+        ]
+      },
+      "commpare": {
+        "title": "Commpare",
+        "text": "Chrome extension that lays a design image over the live page, so pixel gaps are easy to spot.",
+        "details": [
+          "Checking a build against the design meant flipping between the design file and the browser.",
+          "A Chrome extension: upload or paste a design image, then drag, resize, rotate and fade it over the live page. Overlays stay in place across reloads.",
+          "Spacing and alignment gaps show up at a glance, on the real page."
+        ]
+      },
+      "imageCompressor": {
+        "title": "Image compressor",
+        "text": "A command-line tool that shrinks a whole folder of images in one go and converts them to WebP or AVIF, with quality and size you set.",
+        "details": [
+          "Web pages need small images, and compressing them one by one is slow.",
+          "A Node.js command-line tool built on sharp. Point it at a folder and it compresses every image in parallel, converts to WebP, AVIF, PNG or JPEG, and scales by percentage.",
+          "One command turns a folder of photos into web-ready files."
+        ]
+      }
+    }
+  }
+}

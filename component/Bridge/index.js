@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { BRIDGE } from "@/app/content";
 import { Section } from "../Section";
 
@@ -21,17 +23,20 @@ const renderEmphasis = (paragraph) =>
     ),
   );
 
-export const Bridge = () => {
+export const Bridge = async () => {
+  const t = await getTranslations("home.bridge");
+  const paragraphs = t.raw("paragraphs");
+
   return (
     <Section
       id={BRIDGE.id}
-      heading={BRIDGE.heading}
+      heading={t("heading")}
       tone="surface"
       layout="offset"
       isHeadingVisible={false}
     >
       <div className="max-w-3xl space-y-6">
-        {BRIDGE.paragraphs.map((paragraph, index) => (
+        {paragraphs.map((paragraph, index) => (
           <p
             key={paragraph}
             className={

@@ -16,6 +16,8 @@ import {
   siTypescript,
 } from "simple-icons";
 
+import { getTranslations } from "next-intl/server";
+
 import { TECH_STACK } from "@/app/content";
 import { MOTION_CLASS } from "../ButtonLink";
 
@@ -79,13 +81,15 @@ export const StackIcons = ({ names, label, className, iconClassName }) => {
   );
 };
 
-export const TechStack = () => {
+export const TechStack = async () => {
+  const t = await getTranslations("common.techStack");
+
   return (
     <ul
-      aria-label={TECH_STACK.label}
+      aria-label={t("label")}
       className="flex flex-wrap items-center gap-x-10 gap-y-6"
     >
-      {TECH_STACK.items.map((name) => (
+      {TECH_STACK.map((name) => (
         <li key={name} className="group relative">
           <TechIcon
             name={name}

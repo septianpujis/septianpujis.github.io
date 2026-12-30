@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "title": "Septian Puji",
+    "description": "Septian Puji, full stack developer. Fast websites, custom CMS and the tools behind them.",
+    "socialTitle": "Septian Puji, Full Stack Developer",
+    "socialTagline": "Fast websites, custom CMS and the tools behind them."
+  },
+  "profile": {
+    "role": "Full Stack Developer",
+    "photoAlt": "Portrait of Septian Puji"
+  },
+  "nav": {
+    "label": "Main",
+    "about": "About",
+    "timeline": "Timeline",
+    "portfolio": "Portfolio",
+    "cv": "CV",
+    "cta": "Let's chat"
+  },
+  "techStack": {
+    "label": "Tech stack"
+  },
+  "jobs": {
+    "commsult": {
+      "title": "Software Developer, Web",
+      "summary": "Built and ran 10 live company and product websites for Europe and Asia. Built the CMS that let the team publish without a developer, and the AI tools that let Claude work with that content directly."
+    },
+    "evotech": {
+      "title": "Full Stack Developer, Web & Android",
+      "summary": "Built web and Android apps end to end, from the database to the screen."
+    },
+    "bachelor": {
+      "title": "Bachelor of Informatics Engineering",
+      "summary": "Where I learned to code, and found out I like building things people actually use."
+    }
+  },
+  "footer": {
+    "text": "Open to frontend and full stack roles. If your team needs someone who ships, let's talk.",
+    "buttonLabel": "Email me",
+    "socialLabel": "Social media",
+    "cvLinkLabel": "Or read my CV"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is nothing at this address. Everything lives on the portfolio page.",
+    "backLabel": "Back to portfolio"
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "names": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    }
+  },
+  "sitePages": {
+    "heading": "Pages",
+    "portfolio": {
+      "label": "Portfolio",
+      "note": "One-page portfolio: about, timeline, projects and contact."
+    },
+    "cv": {
+      "label": "CV",
+      "note": "Printable CV with skills, work experience and education."
+    }
+  }
+}

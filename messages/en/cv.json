@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Septian Puji – CV",
+  "printLabel": "Print or save as PDF",
+  "printHint": "Choose A4, no margins, and turn on background graphics.",
+  "backLabel": "Back to portfolio",
+  "profile": {
+    "heading": "Profile",
+    "text": "Full stack developer with five years of building for the web, about 65% frontend and 35% backend. I build fast, multilingual websites with Next.js and React, the Strapi CMS behind them, and tools that automate routine work, including MCP servers that let Claude work safely with live content. I use Claude Code as a pair programmer, not an autopilot: I plan the change, review every diff, and let the tests and linter decide."
+  },
+  "contact": {
+    "heading": "Contact",
+    "labels": {
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "portfolio": "Portfolio",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    }
+  },
+  "skills": {
+    "heading": "Skills",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend & CMS",
+      "delivery": "Testing & delivery",
+      "ai": "AI tooling"
+    }
+  },
+  "languages": {
+    "heading": "Languages"
+  },
+  "experience": {
+    "heading": "Work experience",
+    "bullets": {
+      "commsult": [
+        "Built and maintained 10 live company and product websites for Europe and Asia with Next.js, React and next-intl.",
+        "Main developer of a headless CMS on Strapi 5 and PostgreSQL with 11 content types and staff single sign-on; moved each site's content into it so editors publish without a developer.",
+        "Built a shared React UI library of 39 components, published to a private npm registry and installed by a dozen site projects.",
+        "Built MCP servers that let Claude edit CMS content and propose website changes, with previews, undo and developer review before anything goes live.",
+        "Automated routine work with one-command tools for translation sync, safe production hotfixes and cross-site Playwright test runs."
+      ]
+    }
+  },
+  "projects": {
+    "heading": "Side projects"
+  },
+  "education": {
+    "heading": "Education"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "title": "Septian Puji",
+    "description": "Septian Puji, full stack developer. Website cepat, CMS khusus, dan tool di baliknya.",
+    "socialTitle": "Septian Puji, Full Stack Developer",
+    "socialTagline": "Website cepat, CMS khusus, dan tool di baliknya."
+  },
+  "profile": {
+    "role": "Full Stack Developer",
+    "photoAlt": "Foto Septian Puji"
+  },
+  "nav": {
+    "label": "Utama",
+    "about": "Tentang",
+    "timeline": "Perjalanan",
+    "portfolio": "Portofolio",
+    "cv": "CV",
+    "cta": "Ayo ngobrol"
+  },
+  "techStack": {
+    "label": "Tech stack"
+  },
+  "jobs": {
+    "commsult": {
+      "title": "Software Developer, Web",
+      "summary": "Membangun dan mengelola 10 website perusahaan dan produk yang live untuk Eropa dan Asia. Membangun CMS yang membuat tim bisa publikasi tanpa developer, dan tool AI yang membuat Claude bisa bekerja langsung dengan konten itu."
+    },
+    "evotech": {
+      "title": "Full Stack Developer, Web & Android",
+      "summary": "Membangun aplikasi web dan Android dari awal sampai akhir, dari database sampai layar."
+    },
+    "bachelor": {
+      "title": "Sarjana Teknik Informatika",
+      "summary": "Tempat saya belajar coding, dan sadar bahwa saya suka membangun hal yang benar-benar dipakai orang."
+    }
+  },
+  "footer": {
+    "text": "Terbuka untuk posisi frontend dan full stack. Kalau tim Anda butuh orang yang menyelesaikan pekerjaan sampai rilis, mari bicara.",
+    "buttonLabel": "Kirim email",
+    "socialLabel": "Media sosial",
+    "cvLinkLabel": "Atau baca CV saya"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Tidak ada apa pun di alamat ini. Semuanya ada di halaman portofolio.",
+    "backLabel": "Kembali ke portofolio"
+  },
+  "languageSwitcher": {
+    "label": "Bahasa",
+    "names": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    }
+  },
+  "sitePages": {
+    "heading": "Halaman",
+    "portfolio": {
+      "label": "Portofolio",
+      "note": "Portofolio satu halaman: tentang, perjalanan, proyek, dan kontak."
+    },
+    "cv": {
+      "label": "CV",
+      "note": "CV siap cetak berisi keahlian, pengalaman kerja, dan pendidikan."
+    }
+  }
+}

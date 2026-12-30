@@ -13,7 +13,8 @@ const VARIANT_CLASS = {
 };
 
 const SIZE_CLASS = {
-  sm: "px-4 py-2 text-sm",
+  // Small buttons sit in the navbar beside the language menu; long labels elsewhere may wrap.
+  sm: "whitespace-nowrap px-4 py-2 text-sm",
   md: "px-6 py-3 text-base",
   lg: "px-9 py-5 text-xl",
 };

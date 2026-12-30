@@ -2,8 +2,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { getTranslations } from "next-intl/server";
 
-import { PROFILE, SITE_META, SITE_URL, SOCIAL_IMAGE } from "@/app/content";
+import { PROFILE, SITE_URL, SOCIAL_IMAGE } from "@/app/content";
+import { routing } from "@/i18n/routing";
 import THEME_COLORS from "@/theme-colors";
 
 // output: "export" refuses the route without force-static.
@@ -14,6 +16,8 @@ const { wine: WINE, paper: PAPER, lime: LIME } = THEME_COLORS;
 const PHOTO_WIDTH = 300;
 const PHOTO_HEIGHT = 470;
 const SITE_HOST = new URL(SITE_URL).host;
+// One preview image for both languages, in the default language.
+const LOCALE = routing.defaultLocale;
 
 const readPhotoAsDataUrl = async () => {
   const photo = await readFile(
@@ -24,6 +28,7 @@ const readPhotoAsDataUrl = async () => {
 
 export async function GET() {
   const photoDataUrl = await readPhotoAsDataUrl();
+  const t = await getTranslations({ locale: LOCALE, namespace: "common" });
 
   return new ImageResponse(
     <div
@@ -40,7 +45,7 @@ export async function GET() {
     >
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
         <div style={{ fontSize: 32, fontWeight: 600, color: LIME }}>
-          {PROFILE.role}
+          {t("profile.role")}
         </div>
         <div
           style={{
@@ -54,7 +59,7 @@ export async function GET() {
           {PROFILE.name}
         </div>
         <div style={{ marginTop: 32, fontSize: 36, lineHeight: 1.3 }}>
-          {SITE_META.socialTagline}
+          {t("metadata.socialTagline")}
         </div>
         <div style={{ marginTop: 48, fontSize: 28, color: LIME }}>
           {SITE_HOST}

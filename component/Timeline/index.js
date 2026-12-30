@@ -1,21 +1,37 @@
+import { getTranslations } from "next-intl/server";
+
 import { TIMELINE } from "@/app/content";
 import { Section } from "../Section";
 
-export const Timeline = () => {
+export const Timeline = async () => {
+  const t = await getTranslations("home.timeline");
+  const tJobs = await getTranslations("common.jobs");
+
   return (
-    <Section id={TIMELINE.id} heading={TIMELINE.heading} layout="offset">
+    <Section id={TIMELINE.id} heading={t("heading")} layout="offset">
       <ol className="space-y-12 md:space-y-16">
-        {TIMELINE.entries.map((entry, index) => (
+        {TIMELINE.entries.map((entry) => (
           <li
-            key={`${entry.period}-${index}`}
+            key={entry.key}
             className="grid gap-2 sm:grid-cols-[10rem_1fr] sm:gap-8"
           >
             <p className="font-semibold text-wine/80">{entry.period}</p>
             <div>
-              <h3 className="text-xl font-bold">{entry.title}</h3>
-              <p className="font-medium text-wine/80">{entry.organization}</p>
+              <h3 className="text-xl font-bold">
+                {tJobs(`${entry.key}.title`)}
+              </h3>
+              <p className="font-medium text-wine/80">
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-crimson decoration-2 underline-offset-4"
+                >
+                  {entry.organization}
+                </a>
+              </p>
               <p className="mt-2 max-w-xl leading-relaxed">
-                {entry.description}
+                {tJobs(`${entry.key}.summary`)}
               </p>
             </div>
           </li>

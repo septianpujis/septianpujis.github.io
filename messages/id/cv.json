@@ -1,0 +1,51 @@
+{
+  "documentTitle": "Septian Puji – CV",
+  "printLabel": "Cetak atau simpan sebagai PDF",
+  "printHint": "Pilih A4, tanpa margin, dan aktifkan grafis latar belakang.",
+  "backLabel": "Kembali ke portofolio",
+  "profile": {
+    "heading": "Profil",
+    "text": "Full stack developer dengan lima tahun pengalaman di web, sekitar 65% frontend dan 35% backend. Saya membangun website multibahasa yang cepat dengan Next.js dan React, CMS Strapi di baliknya, dan tool yang mengotomatiskan pekerjaan rutin, termasuk MCP server agar Claude bisa bekerja aman dengan konten live. Saya memakai Claude Code sebagai rekan pair programming, bukan autopilot: saya merencanakan perubahan, mereview setiap diff, dan test serta linter yang memutuskan."
+  },
+  "contact": {
+    "heading": "Kontak",
+    "labels": {
+      "email": "Email",
+      "phone": "Telepon",
+      "location": "Lokasi",
+      "portfolio": "Portofolio",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    }
+  },
+  "skills": {
+    "heading": "Keahlian",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend & CMS",
+      "delivery": "Testing & delivery",
+      "ai": "Tool AI"
+    }
+  },
+  "languages": {
+    "heading": "Bahasa"
+  },
+  "experience": {
+    "heading": "Pengalaman kerja",
+    "bullets": {
+      "commsult": [
+        "Membangun dan memelihara 10 website perusahaan dan produk yang live untuk Eropa dan Asia dengan Next.js, React, dan next-intl.",
+        "Developer utama CMS headless Strapi 5 dan PostgreSQL dengan 11 tipe konten dan single sign-on staf; memindahkan konten setiap situs sehingga editor publikasi tanpa developer.",
+        "Membangun UI library React bersama berisi 39 komponen, dipublikasikan ke npm registry privat dan dipasang di belasan proyek situs.",
+        "Membangun MCP server agar Claude bisa mengedit konten CMS dan mengusulkan perubahan website, dengan preview, undo, dan review developer sebelum live.",
+        "Mengotomatiskan pekerjaan rutin dengan tool satu perintah untuk sinkronisasi terjemahan, hotfix production yang aman, dan test Playwright lintas situs."
+      ]
+    }
+  },
+  "projects": {
+    "heading": "Proyek sampingan"
+  },
+  "education": {
+    "heading": "Pendidikan"
+  }
+}
