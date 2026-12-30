@@ -73,7 +73,7 @@ export const HERO = {
   underlinedPart: "Septi",
   summary:
     "I build fast websites and the tools behind them, from the page people see to the CMS that feeds it.",
-  primaryCta: { label: "View my work", href: "#portfolio" },
+  primaryCta: { label: "Print CV", href: CV_PATH },
   secondaryCta: { label: "Get in touch", href: `mailto:${EMAIL}` },
 };
 
