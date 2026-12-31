@@ -13,7 +13,7 @@ export const SITEMAP_PATH = "/sitemap.xml";
 // Each job's title and summary are in messages common.jobs.{key}.
 const COMMSULT_JOB = {
   key: "commsult",
-  period: "2022 – 2026",
+  period: "2022 – 2027",
   organization: "commsult Indonesia",
   url: "https://commsult.id",
 };
