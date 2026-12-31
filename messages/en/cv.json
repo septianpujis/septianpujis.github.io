@@ -42,10 +42,10 @@
       ]
     }
   },
-  "projects": {
-    "heading": "Side projects"
-  },
   "education": {
     "heading": "Education"
+  },
+  "references": {
+    "heading": "Reference"
   }
 }

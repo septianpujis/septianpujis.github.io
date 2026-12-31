@@ -68,12 +68,12 @@ export const Hero = async () => {
         {/* The card hangs over the wine band; its paper frame shows there. */}
         <div className="relative z-20 mx-auto -mb-16 w-60 rounded-3xl bg-paper p-2 md:-mb-20 md:w-80 shadow-card">
           <Image
-            src={PROFILE.photo.src}
+            src={PROFILE.photos.hero.src}
             alt={tProfile("photoAlt")}
-            width={PROFILE.photo.size}
-            height={PROFILE.photo.size}
+            width={PROFILE.photos.hero.width}
+            height={PROFILE.photos.hero.height}
             preload
-            className="aspect-[9/16] w-full rounded-2xl object-cover"
+            className="aspect-[3/4] w-full rounded-2xl object-cover"
           />
         </div>
       </div>

@@ -21,9 +21,9 @@ const LOCALE = routing.defaultLocale;
 
 const readPhotoAsDataUrl = async () => {
   const photo = await readFile(
-    join(process.cwd(), "public", PROFILE.photo.src),
+    join(process.cwd(), "public", PROFILE.photos.social.src),
   );
-  return `data:image/jpeg;base64,${photo.toString("base64")}`;
+  return `data:${PROFILE.photos.social.mimeType};base64,${photo.toString("base64")}`;
 };
 
 export async function GET() {

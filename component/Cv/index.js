@@ -12,6 +12,7 @@ const TRAILING_SLASH_PATTERN = /\/$/;
 const PHOTO_SIZE_CLASS = "h-[46mm] w-[46mm]";
 // Header and sheet share one column split, so the name lines up with the main column.
 const SHEET_COLUMNS_CLASS = "grid-cols-[70mm_1fr]";
+const TEXT_LINK_CLASS = "underline-offset-2 hover:underline";
 
 // Recruiters read "linkedin.com/in/…", ATS parsers keep it as plain text.
 const displayUrl = (url) =>
@@ -47,7 +48,7 @@ const EntryHeader = ({ title, entry }) => (
     />
     <div className="flex items-baseline justify-between gap-4">
       <h3 className="text-[10.5pt] font-bold">
-        <a href={entry.url} className="underline-offset-2 hover:underline">
+        <a href={entry.url} className={TEXT_LINK_CLASS}>
           {entry.organization}
         </a>
       </h3>
@@ -68,10 +69,7 @@ const ContactList = async () => {
           <dt className="font-bold">{t(item.key)}</dt>
           <dd className="break-words">
             {item.href ? (
-              <a
-                href={item.href}
-                className="underline-offset-2 hover:underline"
-              >
+              <a href={item.href} className={TEXT_LINK_CLASS}>
                 {displayUrl(item.value)}
               </a>
             ) : (
@@ -99,6 +97,29 @@ const SkillGroups = async () => {
   );
 };
 
+const ReferenceList = async () => {
+  const t = await getTranslations("cv.contact.labels");
+
+  return (
+    <div className="space-y-[3mm] text-[8.5pt]">
+      {CV.references.map((reference) => (
+        <div key={reference.email}>
+          <h3 className="font-bold">{reference.name}</h3>
+          <p className="leading-snug">
+            {reference.organization} / {reference.role}
+          </p>
+          <p className="break-words">
+            <span className="font-bold">{t("email")}:</span>{" "}
+            <a href={`mailto:${reference.email}`} className={TEXT_LINK_CLASS}>
+              {reference.email}
+            </a>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const Sidebar = async () => {
   const t = await getTranslations("cv");
 
@@ -119,6 +140,11 @@ const Sidebar = async () => {
           </ul>
         </SidebarSection>
       )}
+      {CV.references.length > 0 && (
+        <SidebarSection heading={t("references.heading")}>
+          <ReferenceList />
+        </SidebarSection>
+      )}
     </aside>
   );
 };
@@ -126,7 +152,6 @@ const Sidebar = async () => {
 const MainColumn = async () => {
   const t = await getTranslations("cv");
   const tJobs = await getTranslations("common.jobs");
-  const tProjects = await getTranslations("home.portfolio.items");
   const bulletsFor = (key) =>
     t.has(`experience.bullets.${key}`)
       ? t.raw(`experience.bullets.${key}`)
@@ -147,17 +172,6 @@ const MainColumn = async () => {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-          </article>
-        ))}
-      </MainSection>
-
-      <MainSection heading={t("projects.heading")}>
-        {CV.projectKeys.map((key) => (
-          <article key={key} className="text-[8.8pt] leading-snug">
-            <h3 className="text-[10pt] font-bold">
-              {tProjects(`${key}.title`)}
-            </h3>
-            <p>{tProjects(`${key}.text`)}</p>
           </article>
         ))}
       </MainSection>
@@ -208,10 +222,10 @@ export const CvSheet = async () => {
           className={`relative col-span-2 grid h-[42mm] bg-wine text-paper ${SHEET_COLUMNS_CLASS}`}
         >
           <Image
-            src={PROFILE.photo.src}
+            src={PROFILE.photos.square.src}
             alt={tProfile("photoAlt")}
-            width={PROFILE.photo.size}
-            height={PROFILE.photo.size}
+            width={PROFILE.photos.square.width}
+            height={PROFILE.photos.square.height}
             preload
             className={`absolute left-[12mm] top-[12mm] z-10 rounded-full border-[1.5mm] border-paper object-cover ${PHOTO_SIZE_CLASS}`}
           />

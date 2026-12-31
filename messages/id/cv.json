@@ -42,10 +42,10 @@
       ]
     }
   },
-  "projects": {
-    "heading": "Proyek sampingan"
-  },
   "education": {
     "heading": "Pendidikan"
+  },
+  "references": {
+    "heading": "Referensi"
   }
 }
