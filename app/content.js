@@ -32,18 +32,18 @@ export const BACHELOR = {
 
 export const PROFILE = {
   name: "Septian Puji",
-  // Square for the round CV frame and schema.org; 3:4 for the hero card; 9:16 for the social image.
+  // Square for the round CV frame and schema.org; a 3:4 transparent cut-out for the hero; 9:16 for the social image.
   // The social image is JPEG because next/og draws no WebP.
   photos: {
     square: {
       src: "/images/main-photo-profile-1x1.webp",
-      width: 701,
-      height: 701,
+      width: 923,
+      height: 923,
     },
     hero: {
-      src: "/images/main-photo-profile-4x3.webp",
-      width: 1264,
-      height: 1685,
+      src: "/images/main-photo-profile-4x3-transparent.webp",
+      width: 1330,
+      height: 1773,
     },
     social: {
       src: "/images/main-photo-profile-9x16.jpg",

@@ -24,8 +24,15 @@ module.exports = {
     },
     extend: {
       boxShadow: {
-        // Wine-tinted, so the photo card lifts off the paper without a grey smudge.
+        // Wine-tinted, so a popup lifts off the paper without a grey smudge.
         card: `0 24px 48px -12px rgb(${WINE_RGB} / 0.45), 0 8px 16px -8px rgb(${WINE_RGB} / 0.3)`,
+      },
+      dropShadow: {
+        // Follows the cut-out's outline, where a box shadow would draw a rectangle.
+        cutout: [
+          `0 20px 24px rgb(${WINE_RGB} / 0.35)`,
+          `0 6px 8px rgb(${WINE_RGB} / 0.25)`,
+        ],
       },
       fontSize: {
         display: [
