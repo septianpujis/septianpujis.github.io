@@ -39,13 +39,17 @@
         "Membangun UI library React bersama berisi 39 komponen, dipublikasikan ke npm registry privat dan dipasang di belasan proyek situs.",
         "Membangun MCP server agar Claude bisa mengedit konten CMS dan mengusulkan perubahan website, dengan preview, undo, dan review developer sebelum live.",
         "Mengotomatiskan pekerjaan rutin dengan tool satu perintah untuk sinkronisasi terjemahan, hotfix production yang aman, dan test Playwright lintas situs."
+      ],
+      "evotech": [
+        "Membangun aplikasi web dan Android dari awal sampai akhir, dari database sampai layar.",
+        "Menangani integrasi pembayaran dengan berbagai bank dan metode pembayaran."
       ]
     }
   },
-  "projects": {
-    "heading": "Proyek sampingan"
-  },
   "education": {
     "heading": "Pendidikan"
+  },
+  "references": {
+    "heading": "Referensi"
   }
 }

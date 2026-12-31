@@ -1,6 +1,7 @@
 // Language-independent data; text is in messages/{locale}/*.json; a null href or empty list stays hidden.
 
 const EMAIL = "septianpujipuji@gmail.com";
+const PHONE = "+62 815 1367 1960";
 const GITHUB_URL = "https://github.com/septianpujis/";
 const LINKEDIN_URL = "https://www.linkedin.com/in/septianpujis/";
 export const SITE_URL = "https://septianpujis.github.io/";
@@ -12,7 +13,7 @@ export const SITEMAP_PATH = "/sitemap.xml";
 // Each job's title and summary are in messages common.jobs.{key}.
 const COMMSULT_JOB = {
   key: "commsult",
-  period: "2022 – 2026",
+  period: "2022 – 2027",
   organization: "commsult Indonesia",
   url: "https://commsult.id",
 };
@@ -31,7 +32,26 @@ export const BACHELOR = {
 
 export const PROFILE = {
   name: "Septian Puji",
-  photo: { src: "/images/septi.jpeg", size: 800 },
+  // Square for the round CV frame and schema.org; 3:4 for the hero card; 9:16 for the social image.
+  // The social image is JPEG because next/og draws no WebP.
+  photos: {
+    square: {
+      src: "/images/main-photo-profile-1x1.webp",
+      width: 701,
+      height: 701,
+    },
+    hero: {
+      src: "/images/main-photo-profile-4x3.webp",
+      width: 1264,
+      height: 1685,
+    },
+    social: {
+      src: "/images/main-photo-profile-9x16.jpg",
+      mimeType: "image/jpeg",
+      width: 1040,
+      height: 1849,
+    },
+  },
   monogram: "SP",
 };
 
@@ -124,7 +144,7 @@ export const SOCIAL_LINKS = [
 export const CV = {
   contactItems: [
     { key: "email", value: EMAIL, href: `mailto:${EMAIL}` },
-    { key: "phone", value: null, href: null },
+    { key: "phone", value: PHONE, href: `tel:${PHONE.replaceAll(" ", "")}` },
     { key: "location", value: null, href: null },
     { key: "portfolio", value: SITE_URL, href: SITE_URL },
     { key: "linkedin", value: LINKEDIN_URL, href: LINKEDIN_URL },
@@ -150,23 +170,22 @@ export const CV = {
     },
     {
       key: "delivery",
-      items: [
-        "Playwright",
-        "Vitest",
-        "Jest",
-        "ESLint",
-        "Git",
-        "Docker",
-        "Bitbucket Pipelines",
-      ],
+      items: ["Playwright", "ESLint", "Git", "Docker", "Bitbucket Pipelines"],
     },
     { key: "ai", items: ["Claude Code", "MCP servers"] },
   ],
   languages: [],
   experience: [COMMSULT_JOB, EVOTECH_JOB],
   // Bullets per job are in messages cv.experience.bullets.{key}; a job without them uses its summary.
-  projectKeys: ["commpare", "imageCompressor"],
   education: [BACHELOR],
+  references: [
+    {
+      name: "Yanfa Putra",
+      organization: "commsult APAC",
+      role: "Head of Tech & AI",
+      email: "yanfa.putra@commsult.id",
+    },
+  ],
 };
 
 // Every public page per locale; sitemap.xml and llms.txt list these; labels in common.sitePages.{key}.

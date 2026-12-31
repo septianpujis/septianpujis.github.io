@@ -39,13 +39,17 @@
         "Built a shared React UI library of 39 components, published to a private npm registry and installed by a dozen site projects.",
         "Built MCP servers that let Claude edit CMS content and propose website changes, with previews, undo and developer review before anything goes live.",
         "Automated routine work with one-command tools for translation sync, safe production hotfixes and cross-site Playwright test runs."
+      ],
+      "evotech": [
+        "Built web and Android apps end to end, from the database to the screen.",
+        "Handled payment integration with multiple banks and payment methods."
       ]
     }
   },
-  "projects": {
-    "heading": "Side projects"
-  },
   "education": {
     "heading": "Education"
+  },
+  "references": {
+    "heading": "Reference"
   }
 }

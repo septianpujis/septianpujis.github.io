@@ -25,7 +25,7 @@ const buildPerson = async ({ locale, url }) => {
     jobTitle: tProfile("role"),
     description: tCv("profile.text"),
     url,
-    image: toAbsoluteUrl(PROFILE.photo.src),
+    image: toAbsoluteUrl(PROFILE.photos.square.src),
     ...(CONTACT.email && { email: `mailto:${CONTACT.email}` }),
     sameAs: SOCIAL_LINKS.filter((link) => link.href).map((link) => link.href),
     knowsAbout: CV.skillGroups.flatMap((group) => group.items),
