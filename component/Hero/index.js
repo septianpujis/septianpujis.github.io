@@ -65,21 +65,20 @@ export const Hero = async () => {
           </div>
         </div>
 
-        {/* The card hangs over the wine band; its paper frame shows there. */}
-        <div className="relative z-20 mx-auto -mb-16 w-60 rounded-3xl bg-paper p-2 md:-mb-20 md:w-80 shadow-card">
+        {/* The grid aligns to the end, so the cut-out stands on the wine band's top edge. */}
+        <div className="mx-auto w-60 md:w-80">
           <Image
             src={PROFILE.photos.hero.src}
             alt={tProfile("photoAlt")}
             width={PROFILE.photos.hero.width}
             height={PROFILE.photos.hero.height}
             preload
-            className="aspect-[3/4] w-full rounded-2xl object-cover"
+            className="h-auto w-full drop-shadow-cutout"
           />
         </div>
       </div>
-      {/* Mobile: top padding clears the card's overlap. Desktop: right padding keeps the row beside it. */}
-      <div className="relative z-10 bg-wine pb-8 pt-24 md:h-28 md:py-0">
-        <div className={`${CONTAINER_CLASS} flex h-full items-center md:pr-96`}>
+      <div className="relative z-10 bg-wine py-8 md:h-28 md:py-0">
+        <div className={`${CONTAINER_CLASS} flex h-full items-center`}>
           <TechStack />
         </div>
       </div>
