@@ -37,8 +37,8 @@ export const PROFILE = {
   photos: {
     square: {
       src: "/images/main-photo-profile-1x1.webp",
-      width: 701,
-      height: 701,
+      width: 923,
+      height: 923,
     },
     hero: {
       src: "/images/main-photo-profile-4x3.webp",
